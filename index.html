@@ -1,133 +1,72 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SangOJ - C++ Online Judge</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SangOJ — C++ Practice Platform</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;background:#f4f6fb;color:#202b3c;
-  font-family:Arial,sans-serif
-}
-header{
-  background:#17243a;color:white;padding:17px 6%;
-  display:flex;justify-content:space-between;align-items:center
-}
-.logo{font-size:25px;font-weight:bold;color:#64b5ff}
-header span{font-size:13px;color:#cbd5e1}
-.container{max-width:1250px;margin:28px auto;padding:0 20px}
-.welcome{margin-bottom:24px}
-.welcome h1{margin-bottom:7px}
-.welcome p{color:#718096}
-.layout{
-  display:grid;grid-template-columns:0.85fr 1.4fr;
-  gap:20px;align-items:start
-}
-.panel{
-  background:white;border:1px solid #e2e8f0;
-  border-radius:12px;padding:20px;
-  box-shadow:0 3px 12px #17243a08
-}
-h2{font-size:19px;margin-top:0}
-.tag{
-  display:inline-block;background:#e8f2ff;color:#1769aa;
-  padding:5px 10px;border-radius:20px;font-size:12px
-}
-.problem p{line-height:1.7;color:#475569}
-pre{
-  background:#f1f5f9;padding:14px;border-radius:8px;
-  overflow:auto;line-height:1.6
-}
-.sample{margin-top:20px}
-.editor-head{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;flex-wrap:wrap
-}
-select,button{
-  padding:10px 14px;border-radius:7px;
-  border:1px solid #dbe2ea;background:white;
-  cursor:pointer;font-weight:600
-}
-button.primary{background:#2478e8;color:white;border:0}
-button.green{background:#159568;color:white;border:0}
-button:hover{opacity:.85}
-textarea{
-  width:100%;resize:vertical;border:1px solid #334155;
-  border-radius:8px;padding:16px;background:#111827;
-  color:#dbeafe;font:14px/1.7 Consolas,monospace;
-  outline:none;min-height:390px;margin-top:14px;
-  tab-size:4
-}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
-.result{
-  margin-top:18px;background:#f8fafc;
-  border:1px solid #e2e8f0;padding:16px;
-  border-radius:8px;min-height:85px
-}
-.result p{color:#64748b;font-size:14px}
-footer{text-align:center;color:#94a3b8;padding:35px}
-@media(max-width:800px){
-  .layout{grid-template-columns:1fr}
-  header{padding:15px 20px}
-}
+:root{--bg:#f5f7fb;--surface:#fff;--surface2:#f1f5f9;--text:#172033;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent2:#1d4ed8;--green:#059669;--red:#dc2626;--shadow:0 8px 28px #0f172a0a}
+[data-theme=dark]{--bg:#0b1220;--surface:#111c2e;--surface2:#172338;--text:#e5edf8;--muted:#9aabc2;--line:#26364d;--accent:#60a5fa;--accent2:#3b82f6;--green:#34d399;--red:#fb7185;--shadow:0 8px 28px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 13px;border-radius:8px;font-weight:650}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.success{background:var(--green);border-color:var(--green);color:#052e24}button.ghost{background:transparent}button.danger{color:var(--red)}
+header{height:66px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1380px)/2));position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850;letter-spacing:-.6px}.bolt{background:#dbeafe;color:#1d4ed8;border-radius:9px;padding:5px 8px}.brand small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0}
+.header-actions,.toolbar,.filters,.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.app{max-width:1380px;margin:auto;padding:26px 22px 50px}.welcome{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.welcome h1{font-size:27px;letter-spacing:-.8px;margin:0 0 4px}.welcome p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0 24px}.stat,.panel,.problem-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:15px 17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:4px}
+.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow:auto}.tab{border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--muted);padding:11px 15px;white-space:nowrap}.tab.active{color:var(--accent);border-bottom:2px solid var(--accent)}
+.view{display:none}.view.active{display:block}.library-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:17px;align-items:start}.panel{padding:18px}.panel h2{font-size:16px;margin:0 0 14px}.filters{margin-bottom:14px}.filters input,.filters select,.admin-form input,.admin-form select,.admin-form textarea{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 11px}.filters input{flex:1;min-width:170px}.filters select{min-width:130px}
+.problem-table{width:100%;border-collapse:collapse}.problem-table th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:11px 9px;border-bottom:1px solid var(--line)}.problem-table td{padding:13px 9px;border-bottom:1px solid var(--line)}.problem-table tr:last-child td{border-bottom:0}.problem-name{font-weight:750;color:var(--text);cursor:pointer}.problem-name:hover{color:var(--accent)}.muted{color:var(--muted)}.pill{display:inline-flex;padding:3px 8px;border-radius:30px;font-size:11px;font-weight:750;background:var(--surface2);color:var(--muted)}.easy{color:#059669;background:#d1fae5}.medium{color:#b45309;background:#fef3c7}.hard{color:#dc2626;background:#fee2e2}.status-ac{color:#059669;background:#d1fae5}.tag{display:inline-block;background:var(--surface2);color:var(--muted);padding:3px 7px;border-radius:6px;font-size:11px;margin:2px}
+.progressbar{height:7px;background:var(--surface2);border-radius:20px;overflow:hidden;margin-top:9px}.progressbar i{display:block;height:100%;background:var(--green);width:0}
+.side-block{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}.side-block:last-child{border:0;margin:0;padding:0}.side-block p{margin:5px 0;color:var(--muted);font-size:12px}
+.editor-grid{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(420px,1.1fr);gap:16px;align-items:start}.statement h2{font-size:20px;margin:10px 0}.statement h3{font-size:14px;margin:19px 0 5px}.statement p{color:var(--muted)}pre{white-space:pre-wrap;background:var(--surface2);padding:12px;border-radius:8px;overflow:auto;color:var(--text)}
+.editor-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.editor-top h2{margin:0}.editor{width:100%;min-height:370px;resize:vertical;margin-top:13px;padding:15px;border:1px solid #334155;border-radius:9px;background:#0d1524;color:#dbeafe;font:13px/1.65 Consolas,Monaco,monospace;tab-size:4;outline:none}.custom-input{width:100%;min-height:95px;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:13px/1.5 Consolas,monospace;margin-top:8px}.result{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);min-height:75px}.result p{margin:4px 0 0;color:var(--muted)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.review-card{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.review-card h3{margin:0 0 7px}.review-card p{color:var(--muted);min-height:42px}.review-card strong{font-size:24px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-form label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}.admin-form textarea{min-height:100px;resize:vertical}.full{grid-column:1/-1}
+.empty{text-align:center;color:var(--muted);padding:28px}.notice{border:1px solid #f5d58a;background:#fffbeb;color:#92400e;padding:12px;border-radius:9px;font-size:12px;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
+@media(max-width:900px){.library-layout,.editor-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.review-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header{padding:0 14px}.app{padding:20px 13px}.welcome{align-items:start;flex-direction:column}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.problem-table th:nth-child(3),.problem-table td:nth-child(3),.problem-table th:nth-child(4),.problem-table td:nth-child(4){display:none}.review-grid,.admin-form{grid-template-columns:1fr}.full{grid-column:auto}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">⚡ SangOJ</div>
-  <span>C++ Online Judge | Version 1.0</span>
-</header>
-
-<div class="container">
-  <div class="welcome">
-    <h1>Xin chào, lập trình viên!</h1>
-    <p>Học tập, luyện tập và chinh phục các bài toán C++.</p>
-  </div>
-
-  <div class="layout">
-
-    <section class="panel problem">
-      <span class="tag">Dễ · Mảng · Map</span>
-      <h2 style="margin-top:15px">COUNTZERO - Đếm cặp số đối nhau</h2>
-
-      <h3>Đề bài</h3>
-      <p>Cho mảng gồm N số nguyên. Hãy đếm số cặp chỉ số
-      i &lt; j sao cho tổng hai phần tử bằng 0.</p>
-
-      <h3>Input</h3>
-      <p>Dòng đầu tiên chứa số nguyên N.</p>
-      <p>Dòng thứ hai chứa N số nguyên A[i].</p>
-
-      <h3>Output</h3>
-      <p>In ra số lượng cặp có tổng bằng 0.</p>
-
-      <h3>Giới hạn</h3>
-      <p>1 ≤ N ≤ 10⁵</p>
-      <p>-10⁹ ≤ A[i] ≤ 10⁹</p>
-
-      <div class="sample">
-        <h3>Ví dụ</h3>
-        <p><b>Input:</b></p>
-        <pre>5
-1 -1 2 -2 3</pre>
-        <p><b>Output:</b></p>
-        <pre>2</pre>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="editor-head">
-        <h2>Trình soạn thảo</h2>
-        <select id="language">
-          <option value="C++20">C++20</option>
-          <option value="C++17">C++17</option>
-        </select>
-      </div>
-
-      <textarea id="code" spellcheck="false">#include <bits/stdc++.h>
+<header><div class="brand"><span class="bolt">ϟ</span><span>SangOJ <small>ONLINE JUDGE</small></span></div><div class="header-actions"><span class="muted" id="userLabel">Xin chào, lập trình viên</span><button class="ghost" id="themeBtn" onclick="toggleTheme()">☾ Dark mode</button></div></header>
+<main class="app">
+<section class="welcome"><div><h1>Luyện tập. Tiến bộ. Chinh phục.</h1><p>Nền tảng luyện thuật toán C++ của bạn.</p></div><button class="primary" onclick="showTab('problems')">＋ Khám phá bài tập</button></section>
+<section class="stats">
+ <div class="stat"><span>Tổng số bài tập</span><strong id="totalStat">1</strong></div>
+ <div class="stat"><span>Đã giải</span><strong id="solvedStat">0</strong></div>
+ <div class="stat"><span>Tỷ lệ hoàn thành</span><strong id="rateStat">0%</strong></div>
+ <div class="stat"><span>Đợt ôn tập</span><strong id="reviewStat">2</strong></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="problems" onclick="showTab('problems')">▦ Bài tập</button>
+ <button class="tab" data-tab="reviews" onclick="showTab('reviews')">◷ Ôn tập / Review</button>
+ <button class="tab" data-tab="progress" onclick="showTab('progress')">▥ Tiến độ</button>
+ <button class="tab" data-tab="admin" onclick="showTab('admin')">⚙ Quản trị</button>
+</nav>
+<section class="view active" id="problems">
+ <div class="library-layout"><div class="panel">
+  <div class="filters"><input id="search" placeholder="Tìm theo mã bài hoặc tên bài..." oninput="renderProblems()"><select id="difficulty" onchange="renderProblems()"><option value="">Mọi độ khó</option><option>Dễ</option><option>Trung bình</option><option>Khó</option></select><select id="topic" onchange="renderProblems()"><option value="">Mọi chủ đề</option><option>Mảng</option><option>Map</option><option>STL</option><option>Toán học</option><option>Xâu</option></select></div>
+  <div style="overflow-x:auto"><table class="problem-table"><thead><tr><th>Trạng thái</th><th>Bài tập</th><th>Độ khó</th><th>Chủ đề</th><th></th></tr></thead><tbody id="problemRows"></tbody></table></div>
+ </div><aside class="panel"><div class="side-block"><h2>Học tập của bạn</h2><b id="sideSolved">0 / 1 bài</b><div class="progressbar"><i id="progressFill"></i></div><p>Tiến độ được lưu trên trình duyệt này.</p></div><div class="side-block"><h2>Chủ đề</h2><p>Mảng · Map · Set · Vector · String · Toán học</p></div><div class="side-block"><h2>Mẹo luyện tập</h2><p>Đọc kỹ giới hạn, tự nghĩ ý tưởng, sau đó mới viết code và kiểm thử với nhiều trường hợp.</p></div></aside></div>
+</section>
+<section class="view" id="workspace"><div class="editor-grid">
+ <article class="panel statement"><button class="ghost" onclick="showTab('problems')">← Quay lại danh sách</button><div style="margin-top:15px"><span id="problemDifficulty" class="pill easy">Dễ</span> <span id="problemTags"></span></div><h2 id="problemTitle">COUNTZERO - Đếm cặp số đối nhau</h2><div id="problemStatement"></div></article>
+ <section class="panel"><div class="editor-top"><h2>Trình soạn thảo</h2><select id="language"><option>C++20</option><option>C++17</option></select></div><textarea class="editor" id="code" spellcheck="false"></textarea><div class="actions" style="margin-top:12px"><button class="primary" onclick="runCode()">▶ Chạy thử</button><button class="success" onclick="submitCode()">Nộp bài</button><button onclick="copyCode()">Copy code</button><button onclick="resetCode()">Làm lại</button></div><div class="result" id="result"><b>Trạng thái</b><p>Chọn bài tập và bắt đầu viết code.</p></div><h3 style="margin:17px 0 0">Input tùy chỉnh</h3><textarea class="custom-input" id="customInput"></textarea><div class="notice">Máy chấm C++ chưa được kết nối. Chạy thử và Nộp bài hiện chỉ hiển thị trạng thái, chưa biên dịch hay chấm code thật.</div></section>
+</div></section>
+<section class="view" id="reviews"><div class="welcome"><div><h1>Các đợt Review</h1><p>Tập hợp bài tập ôn luyện theo từng giai đoạn.</p></div><button class="primary" onclick="showTab('admin')">＋ Thêm bài Review</button></div><div class="review-grid" id="reviewCards"></div></section>
+<section class="view" id="progress"><div class="panel"><h2>Thống kê học tập</h2><p class="muted">Dữ liệu được lưu cục bộ trên trình duyệt hiện tại.</p><div class="stats"><div class="stat"><span>Đã giải</span><strong id="progressSolved">0</strong></div><div class="stat"><span>Chưa giải</span><strong id="progressUnsolved">1</strong></div><div class="stat"><span>Tổng bài</span><strong id="progressTotal">1</strong></div><div class="stat"><span>Hoàn thành</span><strong id="progressRate">0%</strong></div></div><div id="progressList"></div></div></section>
+<section class="view" id="admin"><div class="panel"><h2>Quản trị kho bài tập</h2><p class="muted">Thêm bài tập mới vào danh sách. Dữ liệu hiện được lưu trong localStorage của trình duyệt này.</p><form class="admin-form" id="problemForm" onsubmit="addProblem(event)">
+ <label>Mã bài<input id="newId" required placeholder="VD: SUMARRAY"></label><label>Tên bài<input id="newTitle" required placeholder="Tên bài tập"></label>
+ <label>Độ khó<select id="newDifficulty"><option>Dễ</option><option>Trung bình</option><option>Khó</option></select></label><label>Chủ đề<input id="newTags" placeholder="Mảng, Map"></label>
+ <label>Đợt Review<select id="newReview"><option value="">Không thuộc Review</option><option>Review 1</option><option>Review 2</option><option>Review 3</option><option>Review 4</option></select></label><label>Input mẫu<input id="newSampleInput" placeholder="Input mẫu"></label>
+ <label class="full">Mô tả đề bài<textarea id="newStatement" required placeholder="Nhập nội dung đề bài..."></textarea></label><label class="full">Output mẫu<input id="newSampleOutput" placeholder="Output mẫu"></label>
+ <div class="full"><button class="primary" type="submit">＋ Thêm bài tập</button></div>
+ </form><div style="margin-top:22px"><h2>Danh sách quản lý</h2><div id="adminList"></div></div></div></section>
+<footer>SangOJ © 2026 · Personal C++ Practice Platform · Version 2.0</footer>
+</main>
+<script>
+const starter=`#include <bits/stdc++.h>
 using namespace std;
 
 int main()
@@ -138,76 +77,31 @@ int main()
     // Viet code cua ban o day
 
     return 0;
-}</textarea>
-
-      <div class="actions">
-        <button class="primary" onclick="runCode()">▶ Chạy thử</button>
-        <button class="green" onclick="submitCode()">Nộp bài</button>
-        <button onclick="copyCode()">Copy code</button>
-        <button onclick="resetCode()">Làm lại</button>
-      </div>
-
-      <div class="result" id="result">
-        <b>Trạng thái</b>
-        <p>Chưa có bài nộp nào. Hãy bắt đầu viết code!</p>
-      </div>
-
-      <h3>Input tùy chỉnh</h3>
-      <textarea id="input" style="min-height:100px;background:#f8fafc;color:#202b3c;border-color:#dbe2ea">5
-1 -1 2 -2 3</textarea>
-    </section>
-
-  </div>
-</div>
-
-<footer>
-  SangOJ © 2026 · Your personal C++ Online Judge
-</footer>
-
-<script>
-const code = document.getElementById("code");
-const result = document.getElementById("result");
-
-const starter = code.value;
-
-function showResult(title, message) {
-  result.innerHTML = "<b>" + title + "</b><p>" + message + "</p>";
-}
-
-function runCode() {
-  showResult(
-    "Chưa kết nối bộ biên dịch",
-    "Giao diện đã sẵn sàng. Chúng ta sẽ kết nối hệ thống chạy C++ ở bước tiếp theo."
-  );
-}
-
-function submitCode() {
-  showResult(
-    "Chưa thể chấm bài",
-    "Bạn cần kết nối máy chấm C++ trước khi có thể nhận kết quả AC, WA hoặc TLE."
-  );
-}
-
-function copyCode() {
-  navigator.clipboard.writeText(code.value)
-    .then(() => showResult("Đã copy", "Đã sao chép code vào clipboard."))
-    .catch(() => showResult("Không thể copy", "Hãy thử chọn và copy code thủ công."));
-}
-
-function resetCode() {
-  if (confirm("Bạn có chắc muốn xóa code hiện tại?")) {
-    code.value = starter;
-    showResult("Đã làm mới", "Trình soạn thảo đã được khôi phục.");
-  }
-}
-
-code.addEventListener("input", () => {
-  localStorage.setItem("sangoj_draft", code.value);
-});
-
-const saved = localStorage.getItem("sangoj_draft");
-if (saved) code.value = saved;
+}`;
+const defaultProblems=[{id:"COUNTZERO",title:"Đếm cặp số đối nhau",difficulty:"Dễ",tags:["Mảng","Map"],review:"Review 1",statement:"Cho mảng gồm N số nguyên. Hãy đếm số cặp chỉ số i < j sao cho tổng hai phần tử bằng 0.",input:"5\\n1 -1 2 -2 3",output:"2",solved:false}];
+let problems=JSON.parse(localStorage.getItem("sangoj_problems")||"null")||defaultProblems;
+let solved=JSON.parse(localStorage.getItem("sangoj_solved")||"[]");
+let currentId=null;
+function persist(){localStorage.setItem("sangoj_problems",JSON.stringify(problems));localStorage.setItem("sangoj_solved",JSON.stringify(solved));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showTab(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===id));document.getElementById(id).classList.add("active");if(id==="reviews")renderReviews();if(id==="progress")renderProgress();if(id==="admin")renderAdmin();window.scrollTo({top:0,behavior:"smooth"});}
+function renderProblems(){let q=document.getElementById("search").value.toLowerCase(),d=document.getElementById("difficulty").value,t=document.getElementById("topic").value;let list=problems.filter(p=>(p.id+" "+p.title).toLowerCase().includes(q)&&(!d||p.difficulty===d)&&(!t||(p.tags||[]).includes(t)));document.getElementById("problemRows").innerHTML=list.length?list.map(p=>`<tr><td>${solved.includes(p.id)?'<span class="pill status-ac">✓ AC</span>':'<span class="pill">Chưa giải</span>'}</td><td><span class="problem-name" onclick="openProblem('${esc(p.id)}')">${esc(p.id)} — ${esc(p.title)}</span></td><td><span class="pill ${p.difficulty==="Dễ"?"easy":p.difficulty==="Khó"?"hard":"medium"}">${esc(p.difficulty)}</span></td><td>${(p.tags||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</td><td><button onclick="openProblem('${esc(p.id)}')">Làm bài →</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">Không tìm thấy bài tập phù hợp.</td></tr>';updateStats();}
+function openProblem(id){let p=problems.find(x=>x.id===id);if(!p)return;currentId=id;document.getElementById("problemTitle").textContent=p.id+" — "+p.title;let badge=document.getElementById("problemDifficulty");badge.textContent=p.difficulty;badge.className="pill "+(p.difficulty==="Dễ"?"easy":p.difficulty==="Khó"?"hard":"medium");document.getElementById("problemTags").innerHTML=(p.tags||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join("");document.getElementById("problemStatement").innerHTML=`<h3>Đề bài</h3><p>${esc(p.statement).replace(/\n/g,"<br>")}</p><h3>Input</h3><p>Dữ liệu vào theo mô tả đề bài.</p><h3>Output</h3><p>In kết quả theo yêu cầu.</p>${p.input?`<h3>Ví dụ</h3><b>Input</b><pre>${esc(p.input)}</pre><b>Output</b><pre>${esc(p.output||"")}</pre>`:""}`;document.getElementById("customInput").value=p.input||"";document.getElementById("code").value=localStorage.getItem("sangoj_draft_"+id)||starter;showResult("Sẵn sàng","Bạn đang làm bài "+p.id+".");showTab("workspace");}
+function showResult(a,b){document.getElementById("result").innerHTML=`<b>${esc(a)}</b><p>${esc(b)}</p>`;}
+function runCode(){showResult("Chưa kết nối bộ biên dịch","Giao diện đã sẵn sàng. Cần tích hợp backend hoặc Judge0 để biên dịch và chạy C++ thực tế.");}
+function submitCode(){showResult("Chưa thể chấm bài","Chưa có máy chấm tự động. Không đánh dấu AC cho đến khi có kết quả chấm thật.");}
+function copyCode(){navigator.clipboard?.writeText(document.getElementById("code").value).then(()=>showResult("Đã copy","Đã sao chép code vào clipboard.")).catch(()=>showResult("Không thể copy","Hãy chọn và copy code thủ công."));}
+function resetCode(){if(confirm("Khôi phục code mẫu?")){document.getElementById("code").value=starter;showResult("Đã làm mới","Trình soạn thảo đã được khôi phục.");}}
+document.getElementById("code").addEventListener("input",e=>{if(currentId)localStorage.setItem("sangoj_draft_"+currentId,e.target.value);});
+function renderReviews(){let names=[...new Set(problems.map(p=>p.review).filter(Boolean))];for(let x of ["Review 1","Review 2"])if(!names.includes(x))names.push(x);document.getElementById("reviewCards").innerHTML=names.map(n=>{let ps=problems.filter(p=>p.review===n),done=ps.filter(p=>solved.includes(p.id)).length;return `<div class="review-card"><span class="pill">Ôn tập</span><h3>${esc(n)}</h3><p>${ps.length} bài tập được phân vào đợt này.</p><strong>${done}/${ps.length}</strong><div class="progressbar"><i style="width:${ps.length?done/ps.length*100:0}%"></i></div><div style="margin-top:13px"><button onclick="filterReview('${esc(n)}')">Xem bài tập →</button></div></div>`}).join("");}
+function filterReview(n){showTab("problems");document.getElementById("search").value="";document.getElementById("difficulty").value="";document.getElementById("topic").value="";renderProblems();let rows=[...document.querySelectorAll("#problemRows tr")];rows.forEach(r=>{let p=problems.find(x=>r.innerText.includes(x.id));if(p&&p.review!==n)r.style.display="none";});}
+function renderProgress(){let done=problems.filter(p=>solved.includes(p.id)).length;document.getElementById("progressSolved").textContent=done;document.getElementById("progressUnsolved").textContent=problems.length-done;document.getElementById("progressTotal").textContent=problems.length;document.getElementById("progressRate").textContent=(problems.length?Math.round(done/problems.length*100):0)+"%";document.getElementById("progressList").innerHTML=problems.map(p=>`<p>${solved.includes(p.id)?"✓":"○"} <b>${esc(p.id)}</b> — ${esc(p.title)} <span class="muted">(${esc(p.difficulty)})</span></p>`).join("");}
+function renderAdmin(){document.getElementById("adminList").innerHTML=problems.map(p=>`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><span><b>${esc(p.id)}</b> — ${esc(p.title)} <small class="muted">${esc(p.review||"")}</small></span><button class="danger" onclick="deleteProblem('${esc(p.id)}')">Xóa</button></div>`).join("")||'<p class="muted">Chưa có bài tập.</p>';}
+function addProblem(e){e.preventDefault();let id=document.getElementById("newId").value.trim().toUpperCase();if(problems.some(p=>p.id===id)){alert("Mã bài đã tồn tại.");return;}problems.push({id,title:document.getElementById("newTitle").value.trim(),difficulty:document.getElementById("newDifficulty").value,tags:document.getElementById("newTags").value.split(",").map(x=>x.trim()).filter(Boolean),review:document.getElementById("newReview").value,statement:document.getElementById("newStatement").value,input:document.getElementById("newSampleInput").value,output:document.getElementById("newSampleOutput").value});persist();e.target.reset();renderAdmin();renderProblems();alert("Đã thêm bài tập trên trình duyệt này.");}
+function deleteProblem(id){if(!confirm("Xóa bài "+id+"?"))return;problems=problems.filter(p=>p.id!==id);solved=solved.filter(x=>x!==id);persist();renderAdmin();renderProblems();}
+function updateStats(){let done=problems.filter(p=>solved.includes(p.id)).length,total=problems.length;document.getElementById("totalStat").textContent=total;document.getElementById("solvedStat").textContent=done;document.getElementById("rateStat").textContent=(total?Math.round(done/total*100):0)+"%";document.getElementById("reviewStat").textContent=new Set(problems.map(p=>p.review).filter(Boolean)).size;document.getElementById("sideSolved").textContent=done+" / "+total+" bài";document.getElementById("progressFill").style.width=(total?done/total*100:0)+"%";}
+function toggleTheme(){let dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("sangoj_theme",dark?"dark":"light");document.getElementById("themeBtn").textContent=dark?"☀ Light mode":"☾ Dark mode";}
+if(localStorage.getItem("sangoj_theme")==="dark"){document.documentElement.dataset.theme="dark";document.getElementById("themeBtn").textContent="☀ Light mode";}
+renderProblems();renderReviews();
 </script>
-
-</body>
-</html>
+</body></html>
